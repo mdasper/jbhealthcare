@@ -31,6 +31,7 @@ const Appointment = () => {
 
   const [formData, setFormData] = useState({
     name: '',
+    age: '',
     phone: '',
     department: passedState.department || '',
     doctor: passedState.doctorName || '',
@@ -93,6 +94,9 @@ const Appointment = () => {
       const whatsappNumber = '919345510905';
       let text = `*🏥 JB Healthcare - Appointment Booking*\n\n`;
       text += `*Patient Name:* ${formData.name}\n`;
+      if (formData.age !== '' && formData.age !== undefined) {
+        text += `*Age:* ${formData.age}\n`;
+      }
       text += `*Phone:* ${formData.phone}\n`;
       text += `*Consultation Type:* ${formData.type}\n`;
       text += `*Department:* ${formData.department}\n`;
@@ -238,6 +242,7 @@ const Appointment = () => {
                     {/* Booking Details Summary */}
                     <div style={{ backgroundColor: '#F9FAFB', borderRadius: '10px', padding: '14px 16px', fontSize: '0.88rem', color: '#4B5563', lineHeight: '1.7' }}>
                       <div><strong>👤 Patient:</strong> {formData.name}</div>
+                      {formData.age !== '' && formData.age !== undefined && <div><strong>🎂 Age:</strong> {formData.age} Years</div>}
                       <div><strong>📞 Contact:</strong> {formData.phone}</div>
                       <div><strong>🏥 Department:</strong> {formData.department || 'General Consultation'}</div>
                       {formData.doctor && <div><strong>👨‍⚕️ Doctor:</strong> {formData.doctor}</div>}
@@ -256,6 +261,7 @@ const Appointment = () => {
                         setIsSubmitted(false);
                         setFormData({
                           name: '',
+                          age: '',
                           phone: '',
                           department: '',
                           doctor: '',
@@ -274,12 +280,18 @@ const Appointment = () => {
               ) : (
                 <form onSubmit={handleSubmit}>
                 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '25px', marginBottom: '25px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '25px', marginBottom: '25px' }}>
                   <div className="form-group" style={{ margin: 0 }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary)', fontWeight: '600', marginBottom: '8px', fontSize: '0.95rem' }}>
                       <User size={16} /> Full Name
                     </label>
                     <input type="text" name="name" required value={formData.name} onChange={handleChange} placeholder="e.g. John Doe" style={{ width: '100%', padding: '16px', border: '1px solid #e1e8ed', borderRadius: '8px', fontSize: '1rem', backgroundColor: '#f9fafb', transition: 'all 0.3s' }} />
+                  </div>
+                  <div className="form-group" style={{ margin: 0 }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary)', fontWeight: '600', marginBottom: '8px', fontSize: '0.95rem' }}>
+                      <User size={16} /> Age
+                    </label>
+                    <input type="number" name="age" min="0" max="120" required value={formData.age} onChange={handleChange} placeholder="e.g. 32" style={{ width: '100%', padding: '16px', border: '1px solid #e1e8ed', borderRadius: '8px', fontSize: '1rem', backgroundColor: '#f9fafb', transition: 'all 0.3s' }} />
                   </div>
                   <div className="form-group" style={{ margin: 0 }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary)', fontWeight: '600', marginBottom: '8px', fontSize: '0.95rem' }}>

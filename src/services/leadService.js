@@ -17,9 +17,15 @@ export const writeClient = createClient({
  * Save an appointment booking to Sanity
  */
 export async function saveAppointmentToSanity(appointmentData) {
+  const parsedAge =
+    appointmentData.age !== '' && appointmentData.age !== undefined && appointmentData.age !== null
+      ? Number(appointmentData.age)
+      : undefined;
+
   const document = {
     _type: 'appointment',
     patientName: appointmentData.name || 'Anonymous Patient',
+    ...(parsedAge !== undefined && !Number.isNaN(parsedAge) ? { age: parsedAge } : {}),
     phone: appointmentData.phone || '',
     consultationType: appointmentData.type || 'In-Person',
     department: appointmentData.department || 'General',

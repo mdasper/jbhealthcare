@@ -18,6 +18,13 @@ export default {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'age',
+      title: 'Patient Age (நோயாளியின் வயது)',
+      type: 'number',
+      group: 'patient',
+      validation: (Rule) => Rule.min(0).max(120),
+    },
+    {
       name: 'phone',
       title: 'Mobile Phone Number (தொலைபேசி எண்)',
       type: 'string',
@@ -113,6 +120,7 @@ export default {
   preview: {
     select: {
       title: 'patientName',
+      age: 'age',
       phone: 'phone',
       status: 'status',
       preferredDate: 'preferredDate',
@@ -123,7 +131,7 @@ export default {
       createdAt: 'createdAt'
     },
     prepare(selection) {
-      const { title, phone, status, preferredDate, preferredTime, dept, type, created, createdAt } = selection;
+      const { title, age, phone, status, preferredDate, preferredTime, dept, type, created, createdAt } = selection;
 
       // Status indicator
       const statusIcon = 
@@ -157,8 +165,10 @@ export default {
         } catch (e) {}
       }
 
+      const ageLabel = age !== undefined && age !== null && age !== '' ? `, ${age} yrs` : '';
+
       return {
-        title: `[${statusIcon}] ${title || 'Unnamed Patient'} (${typeBadge})`,
+        title: `[${statusIcon}] ${title || 'Unnamed Patient'}${ageLabel} (${typeBadge})`,
         subtitle: `📅 Visit: ${formattedVisit} (${preferredTime || 'OPD'}) • 📞 ${phone || '-'}`,
         description: `${dept || 'General'} • Submitted: ${submittedDateStr || 'Recent'}`
       };
