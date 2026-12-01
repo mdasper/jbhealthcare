@@ -52,12 +52,8 @@ const Events = () => {
       const eventDate = e.date ? new Date(e.date) : new Date(0);
       const isFuture = eventDate > new Date();
 
-      let cat = 'completed';
-      if (isFuture) {
-        cat = 'upcoming';
-      } else if (isCamp) {
-        cat = 'camps';
-      }
+      const cat = e.category || (isFuture ? 'upcoming' : (isCamp ? 'camps' : 'completed'));
+      const isUpcoming = cat === 'upcoming';
 
       // Pick the best relatable image based on category or index
       let fallbackThumb = galleryCollection[idx % galleryCollection.length];
@@ -67,20 +63,29 @@ const Events = () => {
       else if (titleLower.includes('pediatric') || titleLower.includes('vaccination')) fallbackThumb = '/events/event_pediatric_drive.jpg';
       else if (titleLower.includes('women')) fallbackThumb = '/events/event_womens_seminar.jpg';
 
+      // Use visible Sanity `image` field first, then legacy `thumbnail`, then first gallery photo
+      const coverAsset = e.image?.asset
+        ? e.image
+        : (e.thumbnail?.asset ? e.thumbnail : (e.gallery?.[0]?.asset ? e.gallery[0] : null));
+
+      const validHighlights = Array.isArray(e.highlights)
+        ? e.highlights.filter((h) => h && h.trim() !== '')
+        : [];
+
       return {
         _id: e._id || `sanity-${idx}`,
         category: cat,
         title: e.title || 'Special Event',
-        subtitle: 'சிறப்பு மருத்துவ நிகழ்வு',
+        subtitle: e.subtitle || 'சிறப்பு மருத்துவ நிகழ்வு',
         date: e.date || '2024-10-01',
-        time: '09:00 AM – 02:00 PM',
-        location: 'JB Healthcare, Sivakasi',
-        badge: isFuture ? 'Upcoming' : (isCamp ? 'Free Camp' : 'Completed'),
+        time: e.time || '09:00 AM – 02:00 PM',
+        location: e.location || 'JB Healthcare, Sivakasi',
+        badge: e.badge || (isUpcoming ? 'Upcoming' : (isCamp ? 'Free Camp' : 'Completed')),
         description: e.description || 'Community health initiative and medical consultation program organized by JB Healthcare.',
-        highlights: ['Specialist Doctors', 'Diagnostic Reporting'],
-        thumbnailUrl: e.thumbnail ? urlFor(e.thumbnail).url() : fallbackThumb,
+        highlights: validHighlights.length > 0 ? validHighlights : ['Specialist Doctors', 'Diagnostic Reporting'],
+        thumbnailUrl: coverAsset ? urlFor(coverAsset).url() : fallbackThumb,
         gallery: e.gallery,
-        isUpcoming: isFuture
+        isUpcoming
       };
     });
 
