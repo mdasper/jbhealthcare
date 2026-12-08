@@ -222,6 +222,24 @@ const Footer = () => {
             </div>
           </div>
 
+          <div className="footer-credit">
+            <a
+              href="https://11-11-digital-solution.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-credit-link"
+              aria-label="Visit 11 11 Digital Solutions portfolio"
+            >
+              <span className="footer-credit-label">Crafted by</span>
+              <img
+                src="https://11-11-digital-solution.vercel.app/logo-credit.png"
+                alt="11 11 Digital Solutions"
+                className="footer-credit-logo"
+              />
+              <span className="footer-credit-name">11 11 Digital Solutions</span>
+            </a>
+          </div>
+
         </div>
       </div>
 

@@ -563,6 +563,58 @@ ul {
   color: #00B4D8;
 }
 
+.footer-credit {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.footer-credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.footer-credit-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-credit-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-credit-logo {
+  width: auto;
+  height: 20px;
+  object-fit: contain;
+  transition: transform 300ms ease;
+}
+
+.footer-credit-link:hover .footer-credit-logo {
+  transform: scale(1.05);
+}
+
+.footer-credit-name {
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color 300ms ease;
+}
+
+.footer-credit-link:hover .footer-credit-name {
+  color: #C8D9E6;
+}
+
 /* Responsive Footer adjustments */
 @media (max-width: 1200px) {
   .footer-luxury-grid {
